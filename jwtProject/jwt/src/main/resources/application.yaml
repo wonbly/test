@@ -1,0 +1,60 @@
+# ================================
+# 서버 설정
+# ================================
+server:
+  port: 80
+
+# ================================
+# Spring 기본 설정
+# ================================
+spring:
+  application:
+    name: jwt
+
+  # ================================
+  # 파일 업로드
+  # ================================
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 15MB
+
+  # ================================
+  # DB 설정 (MySQL)
+  # ================================
+  datasource:
+    url: jdbc:mysql://localhost:3306/foodbot?serverTimezone=Asia/Seoul
+    username: root
+    password: 1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # ================================
+  # JPA 설정
+  # ================================
+  jpa:
+    hibernate:
+      ddl-auto: update   # dev에서는 OK / prod에서는 validate 추천
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  # ================================
+  # AI 설정 (Spring AI)
+  # ================================
+  ai:
+    google:
+      genai:
+        api-key: ${GOOGLE_API_KEY}   # 🔥 절대 하드코딩 금지
+        chat:
+          options:
+            model: gemini-2.5-flash-lite
+
+# ================================
+# 로그 설정
+# ================================
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.hibernate.orm.jdbc.bind: trace
